@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { RevealAnimation } from '@/shared/ui/revealAnimation';
-import type { Project } from '@/features/projects';
+import type { Project } from '../model/project.types';
 import { ProjectStack } from './project-stack';
 
 const focusRing =

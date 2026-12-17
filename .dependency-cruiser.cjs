@@ -135,6 +135,13 @@ module.exports = {
       fileName: 'tsconfig.json',
     },
 
+    // The default resolver ignores package "exports". @animate-ui/react only
+    // publishes its public entry points through that map.
+    enhancedResolveOptions: {
+      exportsFields: ['exports'],
+      conditionNames: ['import', 'require', 'node', 'default', 'types'],
+    },
+
     tsPreCompilationDeps: true,
   },
 };
