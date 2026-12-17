@@ -1,6 +1,6 @@
 'use client';
 
-import {CodeBlock} from '@animate-ui/react/primitives/code-block';
+import { CodeBlock } from '@animate-ui/react/primitives/code-block';
 
 const CODE = `const developer = {
   name: 'Ivan Pavlenko',
@@ -32,51 +32,50 @@ const CODE_PADDING_Y = '1.5rem';
 const CODE_HEIGHT = `calc(${LINE_COUNT} * ${LINE_HEIGHT} + ${CODE_PADDING_Y})`;
 
 const controls = [
-    {label: 'Close', className: 'bg-text-muted'},
-    {label: 'Minimize', className: 'bg-secondary'},
-    {label: 'Zoom', className: 'bg-accent'},
+  { label: 'Close', className: 'bg-text-muted' },
+  { label: 'Minimize', className: 'bg-secondary' },
+  { label: 'Zoom', className: 'bg-accent' },
 ] as const;
 
 export function DeveloperCodeEditor() {
-    return (
-        <div className="developer-editor relative mx-auto w-full max-w-[36rem]">
-            <style>{EDITOR_CSS}</style>
-            <div
-                role="region"
-                aria-label="TypeScript example, developer.ts"
-                className="overflow-hidden rounded-[16px] border border-line bg-surface shadow-[0_0_32px_var(--color-glow)]"
-            >
-                <div className="relative flex h-10 items-center border-b border-line bg-elevated px-4">
-                    <div className="flex items-center gap-2" aria-hidden="true">
-                        {controls.map((control) => (
-                            <span key={control.label} className={`size-3 rounded-full ${control.className}`}/>
-                        ))}
-                    </div>
-                    <p className="pointer-events-none absolute inset-x-0 text-center font-mono text-[13px] text-text-secondary">
-                        developer.ts
-                    </p>
-                </div>
-                <CodeBlock
-                    code={CODE}
-                    lang="typescript"
-                    theme="dark"
-                    themes={{light: 'github-dark', dark: 'github-dark'}}
-                    writing
-                    delay={500}
-                    duration={9000}
-                    inView
-                    inViewOnce
-                    className="developer-editor__code overflow-hidden"
-                    style={{height: CODE_HEIGHT}}
-                />
-                <div
-                    className="flex h-7 items-center justify-between border-t border-line bg-elevated px-3 font-mono text-[11px] text-text-muted">
-                    <span>TypeScript</span>
-                    <span>UTF-8</span>
-                </div>
-            </div>
+  return (
+    <div className="developer-editor relative mx-auto w-full max-w-[36rem]">
+      <style>{EDITOR_CSS}</style>
+      <div
+        role="region"
+        aria-label="TypeScript example, developer.ts"
+        className="overflow-hidden rounded-[16px] border border-line bg-surface shadow-[0_0_32px_var(--color-glow)]"
+      >
+        <div className="relative flex h-10 items-center border-b border-line bg-elevated px-4">
+          <div className="flex items-center gap-2" aria-hidden="true">
+            {controls.map((control) => (
+              <span key={control.label} className={`size-3 rounded-full ${control.className}`} />
+            ))}
+          </div>
+          <p className="pointer-events-none absolute inset-x-0 text-center font-mono text-[13px] text-text-secondary">
+            developer.ts
+          </p>
         </div>
-    );
+        <CodeBlock
+          code={CODE}
+          lang="typescript"
+          theme="dark"
+          themes={{ light: 'github-dark', dark: 'github-dark' }}
+          writing
+          delay={500}
+          duration={9000}
+          inView
+          inViewOnce
+          className="developer-editor__code overflow-hidden"
+          style={{ height: CODE_HEIGHT }}
+        />
+        <div className="flex h-7 items-center justify-between border-t border-line bg-elevated px-3 font-mono text-[11px] text-text-muted">
+          <span>TypeScript</span>
+          <span>UTF-8</span>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 const EDITOR_CSS = `

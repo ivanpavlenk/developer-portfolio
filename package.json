@@ -15,7 +15,8 @@
     "quality:fast": "npm run lint && npm run typecheck && npm run format:check && npm run architecture && npm run test",
     "quality": "npm run quality:fast && npm run build",
     "architecture": "depcruise src --config .dependency-cruiser.cjs --output-type err",
-    "architecture:graph": "depcruise src --config .dependency-cruiser.cjs --output-type dot > architecture.dot"
+    "architecture:graph": "depcruise src --config .dependency-cruiser.cjs --output-type dot > architecture.dot",
+    "prepare": "husky"
   },
   "dependencies": {
     "@animate-ui/react": "^2.5.1",
@@ -37,9 +38,14 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "eslint-config-prettier": "^10.2.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^4.1.12"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,css,mjs,cjs,json,yml,yaml}": "prettier --write"
   }
 }

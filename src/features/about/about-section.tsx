@@ -16,7 +16,12 @@ export function AboutSection() {
           const Icon = competency.icon;
 
           return (
-            <RevealAnimation key={competency.title} as="li" once className="flex min-w-0 items-center gap-3">
+            <RevealAnimation
+              key={competency.title}
+              as="li"
+              once
+              className="flex min-w-0 items-center gap-3"
+            >
               <Icon aria-hidden="true" className="size-about-icon shrink-0 text-accent" />
               <span className="text-about leading-snug text-text">{competency.title}</span>
             </RevealAnimation>

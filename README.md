@@ -15,8 +15,6 @@ The interface is a Next.js App Router application.
 | Motion | Motion, with reduced-motion support |
 | Icons | react-icons |
 | Code sample | Shiki, GitHub Dark |
-| Unit tests | Vitest |
-| End-to-end tests | Playwright |
 | Architecture | dependency-cruiser |
 | Quality | ESLint, Prettier, TypeScript |
 
@@ -47,11 +45,10 @@ Features stay independent. The app composes widgets through their public `index.
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm run quality      # lint, types, format, architecture, unit tests, production build
-npm run test:e2e     # Playwright against the production build
+npm run quality      # lint, types, format, architecture, production build
 ```
 
-`npm run quality:fast` stops before the production build.
+`npm run quality:fast` stops before the production build. A pre-commit hook formats staged files with Prettier, so the format check does not fail after the push.
 
 ## Deploy
 
