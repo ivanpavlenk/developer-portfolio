@@ -1,26 +1,188 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import 'tailwindcss';
+@import '../shared/styles/tokens.css';
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--color-canvas);
+  --color-panel: var(--color-panel);
+  --color-surface: var(--color-surface);
+  --color-elevated: var(--color-elevated);
+  --color-sidebar: var(--color-sidebar);
+  --color-sidebar-text: var(--color-sidebar-text);
+  --color-sidebar-muted: var(--color-sidebar-muted);
+  --color-text: var(--color-text);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-line: var(--color-line);
+  --color-outline: var(--color-outline);
+  --color-menu: var(--color-menu);
+  --color-on-accent: var(--color-on-accent);
+  --color-mark-purple: var(--color-mark-purple);
+  --color-mark-coral: var(--color-mark-coral);
+  --color-avatar-a: var(--color-avatar-a);
+  --color-avatar-b: var(--color-avatar-b);
+  --color-avatar-c: var(--color-avatar-c);
+  --color-avatar-d: var(--color-avatar-d);
+
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-syne);
+
+  --text-name: var(--text-name);
+  --text-name--line-height: 1.15;
+  --text-sidebar-size: var(--text-sidebar-size);
+  --text-sidebar-size--line-height: 1.2;
+  --text-sidebar-role: var(--text-sidebar-role);
+  --text-sidebar-role--line-height: 1.35;
+  --text-body: var(--text-body);
+  --text-body--line-height: 1.5;
+  --text-content-heading: var(--content-heading-size);
+  --text-content-heading--line-height: 1;
+  --text-content-title: var(--content-title-size);
+  --text-content-title--line-height: 0.95;
+  --text-about: var(--about-text-size);
+  --text-about--line-height: 1.45;
+  --text-content-label: var(--content-label-size);
+  --text-content-label--line-height: 1.3;
+
+  --spacing-about-icon: var(--about-icon-size);
+  --spacing-sidebar-nav-icon: var(--sidebar-nav-icon-size);
+
+  --spacing-sidebar: var(--size-sidebar);
+  --spacing-sidebar-offset: var(--size-sidebar-offset);
+  --spacing-content-offset: var(--size-content-offset);
+  --spacing-avatar: var(--size-avatar);
+  --spacing-avatar-height: var(--size-avatar-height);
+  --spacing-icon-button: var(--size-icon-button);
+  --spacing-menu-button: var(--size-menu-button);
+  --spacing-cv-button: var(--size-cv-button);
+
+  --radius-pill: var(--radius-pill);
+  --radius-circle: var(--radius-circle);
+  --radius-plate: var(--radius-plate);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background-color: var(--color-canvas);
+  color-scheme: dark;
+}
+
+html,
+main {
+  scrollbar-color: var(--color-secondary) transparent;
+  scrollbar-width: thin;
+}
+
+html::-webkit-scrollbar,
+main::-webkit-scrollbar {
+  width: 4px;
+}
+
+html::-webkit-scrollbar-track,
+main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb,
+main::-webkit-scrollbar-thumb {
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-pill);
+}
+
+@media (min-width: 48rem) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  main {
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+  overflow-x: hidden;
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-sans), sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--color-canvas);
+}
+
+.ambient__stars {
+  position: absolute;
+  top: -25%;
+  left: -25%;
+  width: 150%;
+  height: 150%;
+  background-color: var(--color-primary);
+  animation: ambient-drift 140s linear infinite;
+}
+
+.ambient__stars--far {
+  opacity: 0.35;
+  --star-field: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='410' height='360' viewBox='0 0 410 360'%3E%3Cg fill='white'%3E%3Ccircle cx='22' cy='40' r='0.5' opacity='0.45'/%3E%3Ccircle cx='88' cy='70' r='0.8' opacity='0.55'/%3E%3Ccircle cx='140' cy='20' r='0.4' opacity='0.3'/%3E%3Ccircle cx='190' cy='160' r='0.6' opacity='0.5'/%3E%3Ccircle cx='260' cy='90' r='0.45' opacity='0.35'/%3E%3Ccircle cx='310' cy='200' r='0.7' opacity='0.6'/%3E%3Ccircle cx='50' cy='180' r='0.4' opacity='0.3'/%3E%3Ccircle cx='120' cy='130' r='0.35' opacity='0.25'/%3E%3Ccircle cx='360' cy='40' r='0.55' opacity='0.4'/%3E%3Ccircle cx='30' cy='300' r='0.6' opacity='0.35'/%3E%3Ccircle cx='220' cy='310' r='0.4' opacity='0.3'/%3E%3Ccircle cx='390' cy='280' r='0.8' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: var(--star-field);
+  mask-image: var(--star-field);
+  -webkit-mask-size: 410px 360px;
+  mask-size: 410px 360px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+.ambient__stars--near {
+  opacity: 0.5;
+  --star-field: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='280' viewBox='0 0 320 280'%3E%3Cg fill='white'%3E%3Ccircle cx='18' cy='24' r='0.7' opacity='0.75'/%3E%3Ccircle cx='47' cy='90' r='0.5' opacity='0.4'/%3E%3Ccircle cx='73' cy='16' r='0.4' opacity='0.35'/%3E%3Ccircle cx='96' cy='140' r='0.8' opacity='0.6'/%3E%3Ccircle cx='128' cy='52' r='0.45' opacity='0.5'/%3E%3Ccircle cx='154' cy='188' r='0.6' opacity='0.45'/%3E%3Ccircle cx='181' cy='30' r='0.9' opacity='0.8'/%3E%3Ccircle cx='210' cy='112' r='0.4' opacity='0.3'/%3E%3Ccircle cx='236' cy='210' r='0.7' opacity='0.55'/%3E%3Ccircle cx='268' cy='64' r='0.5' opacity='0.4'/%3E%3Ccircle cx='294' cy='156' r='0.6' opacity='0.5'/%3E%3Ccircle cx='40' cy='220' r='0.4' opacity='0.35'/%3E%3Ccircle cx='112' cy='250' r='0.5' opacity='0.4'/%3E%3Ccircle cx='200' cy='246' r='0.35' opacity='0.3'/%3E%3Ccircle cx='300' cy='248' r='0.45' opacity='0.4'/%3E%3Ccircle cx='160' cy='100' r='1.1' opacity='0.85'/%3E%3Ccircle cx='250' cy='40' r='0.35' opacity='0.25'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: var(--star-field);
+  mask-image: var(--star-field);
+  -webkit-mask-size: 320px 280px;
+  mask-size: 320px 280px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  animation-duration: 90s;
+  animation-direction: reverse;
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-8%, -6%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient__stars {
+    animation: none;
+  }
+}
+
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
 }

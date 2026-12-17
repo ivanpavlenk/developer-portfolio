@@ -1,0 +1,86 @@
+:root {
+  --content-background: #0b0c10;
+  --content-panel: #0e1015;
+  --content-surface: #151b23;
+  --content-elevated: #1f2833;
+  --content-text: #f4f6f8;
+  --content-text-secondary: #c5c6c7;
+  --content-text-muted: #929ca8;
+  --content-text-size: 16px;
+  --content-label-size: 13px;
+  --content-heading-size: var(--content-title-size);
+  --content-title-size: clamp(2rem, 2.6vw, 2.5rem);
+
+  --sidebar-background: var(--content-elevated);
+  --sidebar-text: var(--content-text);
+  --sidebar-text-muted: var(--content-text-secondary);
+  --sidebar-width: 300px;
+  --sidebar-name-size: 36px;
+  --sidebar-nav-size: 20px;
+  --sidebar-nav-icon-size: 20px;
+  --sidebar-role-size: 16px;
+  --sidebar-icon-size: 40px;
+  --sidebar-menu-size: 50px;
+  --sidebar-cv-size: 60px;
+  --sidebar-avatar-width: 210px;
+  --sidebar-avatar-height: 180px;
+
+  --about-text-size: 18px;
+  --about-icon-size: 22px;
+
+  --color-canvas: var(--content-background);
+  --color-panel: var(--content-panel);
+  --color-surface: var(--content-surface);
+  --color-elevated: var(--content-elevated);
+  --color-sidebar: var(--sidebar-background);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-muted: var(--sidebar-text-muted);
+  --color-text: var(--content-text);
+  --color-text-secondary: var(--content-text-secondary);
+  --color-text-muted: var(--content-text-muted);
+
+  --color-primary: #66fcf1;
+  --color-secondary: #45a29e;
+  --color-accent: var(--color-primary);
+  --color-accent-hover: #8afff6;
+  --color-line: #2c3945;
+  --color-outline: var(--color-accent);
+  --color-menu: var(--content-elevated);
+  --color-on-accent: var(--content-background);
+  --color-glow: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  --color-mark-purple: var(--color-primary);
+  --color-mark-coral: var(--color-secondary);
+  --color-avatar-a: var(--content-elevated);
+  --color-avatar-b: var(--content-surface);
+  --color-avatar-c: var(--color-secondary);
+  --color-avatar-d: var(--color-primary);
+
+  --size-sidebar: var(--sidebar-width);
+  --size-stage: 1290px;
+  --size-stage-left: max(0px, calc((100vw - var(--size-stage)) / 2));
+  --size-sidebar-offset: var(--size-stage-left);
+  --size-content-offset: calc(var(--size-stage-left) + var(--size-sidebar));
+  --size-main: min(
+    calc(var(--size-stage) - var(--size-sidebar)),
+    calc(100vw - var(--size-content-offset))
+  );
+  --size-glow: 340px;
+  --size-avatar: var(--sidebar-avatar-width);
+  --size-avatar-height: var(--sidebar-avatar-height);
+  --size-icon-button: var(--sidebar-icon-size);
+  --size-menu-button: var(--sidebar-menu-size);
+  --size-cv-button: var(--sidebar-cv-size);
+
+  --text-name: var(--sidebar-name-size);
+  --text-sidebar-size: var(--sidebar-nav-size);
+  --text-sidebar-role: var(--sidebar-role-size);
+  --text-body: var(--content-text-size);
+
+  --radius-pill: 30px;
+  --radius-circle: 50%;
+  --radius-plate: 28px;
+
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-syne);
+  --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.35);
+}

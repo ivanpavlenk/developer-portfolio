@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ivan Pavlenko
 
-## Getting Started
+Personal site of a Full Stack Developer. It presents selected work, the technical background, and ways to get in touch.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The interface is a Next.js App Router application.
+
+| Area | Choice |
+| --- | --- |
+| Framework | Next.js 16 |
+| UI | React 19, TypeScript |
+| Styling | Tailwind CSS 4 |
+| Fonts | Syne for headings, Outfit for text |
+| Motion | Motion, with reduced-motion support |
+| Icons | react-icons |
+| Code sample | Shiki, GitHub Dark |
+| Unit tests | Vitest |
+| End-to-end tests | Playwright |
+| Architecture | dependency-cruiser |
+| Quality | ESLint, Prettier, TypeScript |
+
+Pages are server-rendered by default. Interactive pieces, such as the mobile menu and the scroll spy, are small client components. Static portfolio content does not depend on a database or environment variables.
+
+## Sections
+
+- **Home** introduces the profile and a typed `developer.ts` sample.
+- **What I Do** lists the kind of work taken on.
+- **Skills** groups the technology catalog.
+- **Selected projects** links to six case studies: Darts, DAZN, OneRetail, Bookings CMS, AutoService CRM, and Legal Research Assistant.
+- **Contact** opens Gmail with a prepared subject, plus GitHub and Telegram. **Download CV** serves `public/cv/Ivan_Pavlenko_Full_Stack.pdf`.
+
+## Project layout
+
+```text
+src/app          routes and the root layout
+src/features     home, about, skills, projects, contact
+src/widgets      sidebar and page shell
+src/shared       tokens, config, and reusable UI
+public           portrait, project images, and the CV
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Features stay independent. The app composes widgets through their public `index.ts` entry.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run quality      # lint, types, format, architecture, unit tests, production build
+npm run test:e2e     # Playwright against the production build
+```
 
-## Learn More
+`npm run quality:fast` stops before the production build.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The production build is `next build`. On Vercel, leave the framework preset as Next.js and do not add environment variables. Pushing to `main` also runs the quality workflow in GitHub Actions.
