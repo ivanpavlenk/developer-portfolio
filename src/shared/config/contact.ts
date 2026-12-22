@@ -45,8 +45,8 @@ const contactChannels = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    value: 'linkedin.com',
-    href: 'https://www.linkedin.com',
+    value: 'linkedin.com/in/ivan-pavlenko-bb4437209',
+    href: 'https://www.linkedin.com/in/ivan-pavlenko-bb4437209',
     external: true,
   },
   {
